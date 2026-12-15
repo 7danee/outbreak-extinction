@@ -1,0 +1,30 @@
+{
+  "name": "outbreak-extinction",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Outbreak Extinction — standalone FiveM survival/PvP (TypeScript + React NUI)",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "build:web": "npm --prefix web run build",
+    "dev:web": "npm --prefix web run dev",
+    "build:all": "npm run build && npm run build:web",
+    "deploy": "npm run build:all && node deploy.mjs",
+    "package": "npm run build:all && node tools/package.mjs",
+    "seed": "esbuild tools/seed.ts --bundle --platform=node --format=cjs --external:mysql2 --outfile=tools/seed.cjs && node tools/seed.cjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json"
+  },
+  "devDependencies": {
+    "@citizenfx/client": "^2.0.33864-1",
+    "@citizenfx/server": "^2.0.32561-1",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "esbuild@0.24.2": true
+  },
+  "dependencies": {
+    "mysql2": "^3.23.2"
+  }
+}

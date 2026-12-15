@@ -1,0 +1,14 @@
+node_modules/
+dist/
+web/dist/
+.tsbuild/
+release/
+*.log
+.DS_Store
+.env
+tools/seed.cjs
+
+# local-only
+deploy.local.json
+CONTEXT.md
+.claude/

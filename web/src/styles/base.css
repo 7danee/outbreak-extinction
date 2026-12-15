@@ -1,0 +1,163 @@
+/* ============================================================
+   OUTBREAK EXTINCTION — design tokens, reset, effects
+   Fonts: Poppins (display) + Inter (UI). Loaded via @fontsource in main.tsx.
+   ============================================================ */
+
+:root {
+  /* --- Surfaces (desaturated near-black, faint biohazard tint) --- */
+  --bg-000: #060807;
+  --bg-900: #0a0d0b;
+  --bg-800: #0f1412;
+  --bg-700: #141a17;
+  --bg-600: #1a221e;
+  --line: rgba(198, 249, 75, 0.08);
+  --line-strong: rgba(230, 235, 231, 0.12);
+
+  /* --- Text --- */
+  --text: #e9efe9;
+  --text-dim: #9aa79d;
+  --text-mute: #5f6c63;
+
+  /* --- Signature accents --- */
+  --hazard: #c6f94b; /* primary action / active */
+  --hazard-dim: #8fae35;
+  --danger: #ff4d4d; /* darkzone / pvp */
+  --amber: #ffb020; /* redzone / warning */
+  --steel: #5aa9e6; /* info */
+  --safe: #48d597; /* safe zone */
+
+  /* --- Zone colors --- */
+  --z-safe: var(--safe);
+  --z-redzone: var(--amber);
+  --z-darkzone: var(--danger);
+
+  /* --- Category colors --- */
+  --cat-weapon: #ff5a5a;
+  --cat-ammo: #ffb020;
+  --cat-equipment: #5aa9e6;
+  --cat-vehicle: #b98bff;
+  --cat-misc: #9aa79d;
+
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  /* Angled-corner clip used across primary surfaces/buttons */
+  --clip-btn: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-weight: 600;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Ambient effects (grain, vignette, scanlines, hazard glow)
+   ============================================================ */
+.fx-vignette::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.72) 100%);
+  z-index: 2;
+}
+
+.fx-grain::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes hazard-drift {
+  0%,
+  100% {
+    transform: translate(-4%, -2%) scale(1.05);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(4%, 3%) scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-600);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
